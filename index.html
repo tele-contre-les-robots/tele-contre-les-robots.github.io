@@ -29,7 +29,7 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 .go{margin-top:auto;background:#ff3d81;color:#fff;border-radius:18px;padding:14px;text-align:center;font-size:24px}
 .jeu:focus-visible{outline:5px solid #ffc629;outline-offset:3px}
 .aide{background:#fff6e6;border-radius:26px;padding:20px}
-.aide+.aide{margin-top:22px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}h3{margin:10px 0 4px;font-size:18px}.pied{text-align:center}.pied a{color:#fff}
+.aide+.aide{margin-top:22px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}h3{margin:10px 0 4px;font-size:18px}#nom{display:block;width:100%;border:0;border-radius:18px;background:#ffc629;color:#2b2733;font:400 21px/1.15 "Lilita One",Nunito,sans-serif;padding:14px;margin:0 0 12px;cursor:pointer}.pied{text-align:center}.pied a{color:#fff}
 .aide p{margin:0 0 8px}.aide p:last-child{margin:0}
 </style></head><body><main>
 <header><h1>Télé contre les robots</h1>
@@ -41,11 +41,15 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 <a class="jeu" href="2/index.html"><img src="jeu2.jpg" alt="Télé face aux monstres de lave" width="1200" height="630"><div><h2>Télé contre les robots 2</h2><p>Le volcan se réveille ! Monstres de lave et Télé maléfique.</p><p lang="en">The volcano wakes up! Lava monsters and an evil TV.</p><span class="go">Jouer / Play</span></div></a>
 </div>
 <section class="aide" id="tops"><h2>Classement / Leaderboard</h2><p id="total" hidden></p>
+<button id="nom" type="button">Choisir mon pseudo / Pick my nickname</button>
+<p>Pour entrer dans le classement : joue, puis appuie sur « Enregistrer mon score » quand Télé est en panne ou pendant une pause.</p>
+<p lang="en">To get on the leaderboard: play, then press “Enregistrer mon score” when Télé breaks down or while paused.</p>
 <div class="duo"><div><h3>Télé contre les robots</h3><ol class="classement" id="t1"></ol></div><div><h3>Télé contre les robots 2</h3><ol class="classement" id="t2"></ol></div></div></section>
 <section class="aide"><p>Téléphone et tablette : utilise les boutons à l’écran. Clavier : flèches pour bouger et sauter, F pour tirer, E pour contrôler un robot, 1 à 4 pour les armes.</p>
 <p lang="en">Phone and tablet: use the on-screen buttons. Keyboard: arrows to move and jump, F to shoot, E to ride a robot, 1 to 4 for weapons. The games are in French.</p></section>
 <p class="pied"><a href="/vie-privee/">Vie privée / Privacy</a></p>
-</main><script src="/score.js?v=1"></script><script>
+</main><script src="/score.js?v=2"></script><script>
 for(const g of[1,2]){Scores.liste(document.getElementById("t"+g),g);Scores.menage(g)}
+const nom=document.getElementById("nom"),dire=()=>{const q=Scores.monPseudo();if(q)nom.textContent="Joueur / Player : "+q};dire();nom.onclick=()=>Scores.pseudo(dire);
 Scores.total().then(n=>{const e=document.getElementById("total");e.hidden=!n;e.textContent=n.toLocaleString("fr-FR")+(n>1?" parties jouées / games played":" partie jouée / game played")}).catch(()=>{});
 </script></body></html>

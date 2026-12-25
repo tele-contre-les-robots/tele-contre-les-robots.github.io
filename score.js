@@ -30,14 +30,20 @@ const CSS=`.classement{list-style:none;margin:0;padding:0;counter-reset:r}.class
 #dscore button{display:block;width:100%;min-height:48px;border-radius:16px;border:0;font:400 19px/1.1 "Lilita One",Nunito,sans-serif;margin-bottom:8px;background:#e6dccb;color:#2b2733;cursor:pointer}#dscore button.fort{background:#ff3d81;color:#fff}#dscore button:disabled{opacity:.6}`;
 document.head.append(el('style','',CSS));
 const opt=(a,v)=>{const s=el('select');for(const x of a){const o=el('option','',x);o.value=x;s.append(o)}s.value=v;return s},au=a=>a[Math.random()*a.length|0],NUM=Array.from({length:99},(_,i)=>''+(i+1));
+function choix(){const v=/^(\S+) (\S+) (\d+)$/.exec(lire('tele-pseudo',''))||[0,au(NOMS),au(ADJ),au(NUM)],c=el('div','choix'),s=[opt(NOMS,v[1]),opt(ADJ,v[2]),opt(NUM,v[3])];
+ ['Nom','Adjectif','Numéro'].forEach((n,i)=>s[i].setAttribute('aria-label',n));c.append(...s);const h=el('button','','Au hasard / Random');h.type='button';h.onclick=()=>{s[0].value=au(NOMS);s[1].value=au(ADJ);s[2].value=au(NUM)};return{c,h,lu:()=>s.map(e=>e.value).join(' ')}}
+// choisir son pseudo avant de jouer ; rien n'est envoyé, il reste sur l'appareil
+function pseudo(fait){document.getElementById('dscore')?.remove();const d=el('dialog');d.id='dscore';const k=choix(),b=el('button','fort','C’est mon pseudo !'),f=el('button','','Fermer');
+ b.onclick=()=>{ecrire('tele-pseudo',k.lu());d.close();fait?.()};f.onclick=()=>d.close();d.onclose=()=>d.remove();
+ d.append(el('h2','','Choisis ton pseudo'),el('p','','Compose-le avec les trois listes. / Pick your nickname from the three lists.'),k.c,k.h,b,f);document.body.append(d);d.showModal()}
+const monPseudo=()=>lire('tele-pseudo','');
 // g = jeu (1 ou 2), x = {l,k,d} pour proposer d'enregistrer un score
 function ouvrir(g,x){document.getElementById('dscore')?.remove();const d=el('dialog');d.id='dscore';const ol=el('ol','classement');let moi=lire('tele-pseudo','');
- if(x){x.s=points(x.l,x.k,x.d);const q=el('div');q.append(el('h2','','Ton score : '+x.s.toLocaleString('fr-FR')),el('p','','Compose ton pseudo de joueur :'));
-  const v=/^(\S+) (\S+) (\d+)$/.exec(moi)||[0,au(NOMS),au(ADJ),au(NUM)],c=el('div','choix'),s=[opt(NOMS,v[1]),opt(ADJ,v[2]),opt(NUM,v[3])];['Nom','Adjectif','Numéro'].forEach((n,i)=>s[i].setAttribute('aria-label',n));c.append(...s);
-  const h=el('button','','Au hasard'),b=el('button','fort','Envoyer mon score'),m=el('p','petit','Ton pseudo et ton score seront visibles par tout le monde. ');const a=el('a','','Vie privée');a.href='/vie-privee/';a.target='_blank';m.append(a);
-  h.onclick=()=>{s[0].value=au(NOMS);s[1].value=au(ADJ);s[2].value=au(NUM)};
-  b.onclick=async()=>{b.disabled=true;b.textContent='Envoi…';moi=s.map(e=>e.value).join(' ');try{await envoyer(g,{...x,p:moi});ecrire('tele-pseudo',moi);x.fait?.();q.replaceChildren(el('h2','','Bravo '+moi+' !'),el('p','','Ton score de '+x.s.toLocaleString('fr-FR')+' est enregistré.'));liste(ol,g,moi)}catch{b.disabled=false;b.textContent='Réessayer';m.textContent='L’envoi n’a pas marché. Vérifie ta connexion.'}};
+ if(x){x.s=points(x.l,x.k,x.d);const q=el('div');q.append(el('h2','','Ton score : '+x.s.toLocaleString('fr-FR')),el('p','','Ton pseudo de joueur :'));
+  const K=choix(),{c,h}=K;
+  const b=el('button','fort','Envoyer mon score'),m=el('p','petit','Ton pseudo et ton score seront visibles par tout le monde. ');const a=el('a','','Vie privée');a.href='/vie-privee/';a.target='_blank';m.append(a);
+  b.onclick=async()=>{b.disabled=true;b.textContent='Envoi…';moi=K.lu();try{await envoyer(g,{...x,p:moi});ecrire('tele-pseudo',moi);x.fait?.();q.replaceChildren(el('h2','','Bravo '+moi+' !'),el('p','','Ton score de '+x.s.toLocaleString('fr-FR')+' est enregistré.'));liste(ol,g,moi)}catch{b.disabled=false;b.textContent='Réessayer';m.textContent='L’envoi n’a pas marché. Vérifie ta connexion.'}};
   q.append(c,h,b,m);d.append(q)}
  const f=el('button','','Fermer');f.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(el('h2','','Top 20'),ol,f);document.body.append(d);d.showModal();liste(ol,g,moi)}
-window.Scores={partie,total,top,liste,menage,ouvrir,points,envoyer,NOMS,ADJ};
+window.Scores={pseudo,monPseudo,partie,total,top,liste,menage,ouvrir,points,envoyer,NOMS,ADJ};
 }

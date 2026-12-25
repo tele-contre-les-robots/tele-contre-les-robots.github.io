@@ -34,7 +34,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #box{background:var(--cream);border-radius:26px;padding:16px 18px;width:min(100%,430px);box-shadow:0 7px 0 #2b273355}
 #box p{margin:0 0 12px;white-space:pre-line}
 #box button{display:block;width:100%;min-height:54px;border-radius:18px;font-size:23px;background:var(--pink);color:#fff}
-#bas{display:flex;gap:8px;margin-top:8px}#box #bas button{flex:1;margin:0;background:#e6dccb;color:var(--ink);font-size:18px;min-height:46px}#box #bas .or{background:var(--sun)}
+#bas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#box #bas #go4{flex:1 0 100%}@media(max-height:520px){#bas{flex-wrap:nowrap}#box #bas #go4{flex:1}#box #bas button{font-size:15px;padding:0 4px}}#box #bas button{flex:1;margin:0;background:#e6dccb;color:var(--ink);font-size:18px;min-height:46px}#box #bas .or{background:var(--sun)}
 @media(max-height:520px){#guns{left:180px;right:200px;bottom:16px;gap:6px}#guns button{width:52px;height:44px}#menu{padding:14px 18px}#menu h1{font-size:34px}#next{top:152px}#box p{margin-bottom:8px}}
 @media(min-width:900px) and (min-height:521px){#guns{bottom:28px}}
 </style></head><body>
@@ -50,8 +50,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <button id="skip" hidden>Passer l’intro</button>
 <div id="menu"><div><h1 id="mt" style="color:#fff6e6">Télé contre les robots 2</h1><p id="ms" style="color:#fff6e6">Le réveil du volcan</p><p id="sig">Créé par Souleyman.b</p></div>
  <div id="box"><p id="mb">Des monstres de lave sortent du volcan ! Repeins-les tout en bleu.
-Quand un grand monstre tombe, approche-toi et prends son contrôle !</p><button id="go">Jouer</button><div id="bas"><button id="go2" hidden></button><button id="go3">Classement</button></div></div></div>
-<script src="/score.js?v=1"></script>
+Quand un grand monstre tombe, approche-toi et prends son contrôle !</p><button id="go">Jouer</button><div id="bas"><button id="go4" class="or" hidden>Choisir mon pseudo</button><button id="go2" hidden></button><button id="go3">Classement</button></div></div></div>
+<script src="/score.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),C=$('c'),g=C.getContext('2d'),R=Math.random,PI=Math.PI,T2=PI*2;
@@ -542,8 +542,9 @@ const CP='tele2-partie',garde=()=>{try{localStorage.setItem(CP,JSON.stringify({l
  neuve=()=>{kills=0;playT=0;window.Scores?.partie()},
  reprise=()=>{let q;try{q=JSON.parse(localStorage.getItem(CP))}catch{}kills=Math.max(q?.k|0,best*8);playT=q?.l>=best?+q.t||0:Math.max(+q?.t||0,best*60)};
 let sc=null;const proposer=l=>{garde();sc={l,k:Math.max(kills,(l-1)*5),d:Math.max(Math.floor(playT),(l-1)*5)};sc.fait=()=>{sc=null;$('go3').textContent='Classement';$('go3').className=''};if(window.Scores){$('go3').textContent='Enregistrer mon score';$('go3').className='or'}};
+const nom=()=>{const q=window.Scores?.monPseudo();$('go4').hidden=!window.Scores;$('go4').textContent=q?'Joueur : '+q:'Choisir mon pseudo'};nom();$('go4').onclick=()=>Scores.pseudo(nom);
 $('go3').onclick=()=>window.Scores?.ouvrir(2,sc);
-function menu(t,s,b,l,fn,l2,fn2){$('mt').textContent=t;$('ms').textContent=s;$('mb').textContent=b;$('go').textContent=l;f1=fn;$('go2').hidden=!l2;$('go2').textContent=l2||'';f2=fn2;$('menu').hidden=false;$('ui').hidden=true;sc=null;$('go3').textContent='Classement';$('go3').className='';release()}
+function menu(t,s,b,l,fn,l2,fn2){$('mt').textContent=t;$('ms').textContent=s;$('mb').textContent=b;$('go').textContent=l;f1=fn;$('go2').hidden=!l2;$('go2').textContent=l2||'';f2=fn2;$('menu').hidden=false;$('ui').hidden=true;sc=null;$('go4').hidden=true;$('go3').textContent='Classement';$('go3').className='';release()}
 /* ---------- intro animée ---------- */
 let it=0,ib=[],vu={};
 function intro(){state='intro';it=0;vu={};lvl=0;buildWorld(0);E=[];B=[];P=[];D=[];amis=[];cap=null;act=.01;cam.x=WW/2;cam.y=0;$('menu').hidden=true;$('ui').hidden=true;$('skip').hidden=false;
@@ -576,7 +577,7 @@ function drawIntro(dt){it+=dt;cam.x=WW/2;cam.y=0;const t=it,VX=WW/2+125;act=t<4.
  const n=Math.max(26,H*.07);g.fillStyle='#17101a';g.fillRect(0,0,W,n);g.fillRect(0,H-n*.6,W,n);
  let T=TEXTES[0];for(const q of TEXTES)if(t>=q[0])T=q;txt(T[1],W/2,n+Math.max(44,H*.08),T[0]==7.6?64:28)}
 
-function pause(){if(state!='play')return;state='pause';menu('Pause','Niveau '+(lvl+1)+' : '+LV[lvl].n,'Au clavier : flèches pour bouger, F pour tirer, E pour contrôler, 1 à 4 pour les armes.','Continuer',()=>{state='play';$('menu').hidden=true;$('ui').hidden=false},'Recommencer le niveau',()=>startLevel(lvl))}
+function pause(){if(state!='play')return;state='pause';menu('Pause','Niveau '+(lvl+1)+' : '+LV[lvl].n,'Au clavier : flèches pour bouger, F pour tirer, E pour contrôler, 1 à 4 pour les armes.','Continuer',()=>{state='play';$('menu').hidden=true;$('ui').hidden=false},'Recommencer le niveau',()=>startLevel(lvl));proposer(lvl+1)}
 const aud=()=>{try{AC??=new(window.AudioContext||webkitAudioContext);AC.resume()}catch{}};
 $('go').onclick=()=>{aud();f1()};$('go2').onclick=()=>{aud();f2()};
 f1=()=>{neuve();intro()};if(best){$('go2').hidden=false;$('go2').textContent='Reprendre au niveau '+(best+1);f2=()=>{reprise();startLevel(best)}}
