@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function scoreValide(x) {
+      return x.keys().hasOnly(['p','s','l','k','d','t']) && x.keys().hasAll(['p','s','l','k','d','t'])
+        && x.p is string && x.p.matches('^(Robot|Dragon|Pixel|Ninja|Pirate|Comète|Tigre|Faucon|Panda|Volcan|Requin|Lynx|Titan|Cactus|Koala|Phénix) (Turbo|Bleu|Géant|Cosmique|Rapide|Magique|Rigolo|Électrique|Doré|Masqué|Malin|Givré|Invisible|Sonique|Mystère|Super) [1-9][0-9]?$')
+        && x.l is int && x.l >= 1 && x.l <= 61
+        && x.k is int && x.k >= (x.l - 1) * 5 && x.k <= 100000
+        && x.d is int && x.d >= (x.l - 1) * 5 && x.d <= 1000000
+        && x.s is int && x.s >= x.l * 1000 && x.s <= x.l * 1000 + 999
+        && x.t == request.time;
+    }
+    function vieux() { return resource.data.t < request.time - duration.value(365, 'd'); }
+    match /scores1/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if scoreValide(request.resource.data);
+      allow delete: if vieux();
+    }
+    match /scores2/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if scoreValide(request.resource.data);
+      allow delete: if vieux();
+    }
+    match /compteurs/total {
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
+  }
+}

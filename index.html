@@ -29,6 +29,7 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 .go{margin-top:auto;background:#ff3d81;color:#fff;border-radius:18px;padding:14px;text-align:center;font-size:24px}
 .jeu:focus-visible{outline:5px solid #ffc629;outline-offset:3px}
 .aide{background:#fff6e6;border-radius:26px;padding:20px}
+.aide+.aide{margin-top:22px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}h3{margin:10px 0 4px;font-size:18px}.pied{text-align:center}.pied a{color:#fff}
 .aide p{margin:0 0 8px}.aide p:last-child{margin:0}
 </style></head><body><main>
 <header><h1>Télé contre les robots</h1>
@@ -39,6 +40,12 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 <a class="jeu" href="1/index.html"><img src="jeu1.jpg" alt="Télé face aux robots dans la vallée de pierre" width="1200" height="630"><div><h2>Télé contre les robots</h2><p>60 niveaux, 6 boss dinosaures et des robots à contrôler.</p><p lang="en">60 levels, 6 dinosaur bosses, and robots you can ride.</p><span class="go">Jouer / Play</span></div></a>
 <a class="jeu" href="2/index.html"><img src="jeu2.jpg" alt="Télé face aux monstres de lave" width="1200" height="630"><div><h2>Télé contre les robots 2</h2><p>Le volcan se réveille ! Monstres de lave et Télé maléfique.</p><p lang="en">The volcano wakes up! Lava monsters and an evil TV.</p><span class="go">Jouer / Play</span></div></a>
 </div>
+<section class="aide" id="tops"><h2>Classement / Leaderboard</h2><p id="total" hidden></p>
+<div class="duo"><div><h3>Télé contre les robots</h3><ol class="classement" id="t1"></ol></div><div><h3>Télé contre les robots 2</h3><ol class="classement" id="t2"></ol></div></div></section>
 <section class="aide"><p>Téléphone et tablette : utilise les boutons à l’écran. Clavier : flèches pour bouger et sauter, F pour tirer, E pour contrôler un robot, 1 à 4 pour les armes.</p>
 <p lang="en">Phone and tablet: use the on-screen buttons. Keyboard: arrows to move and jump, F to shoot, E to ride a robot, 1 to 4 for weapons. The games are in French.</p></section>
-</main></body></html>
+<p class="pied"><a href="/vie-privee/">Vie privée / Privacy</a></p>
+</main><script src="/score.js?v=1"></script><script>
+for(const g of[1,2]){Scores.liste(document.getElementById("t"+g),g);Scores.menage(g)}
+Scores.total().then(n=>{const e=document.getElementById("total");e.hidden=!n;e.textContent=n.toLocaleString("fr-FR")+(n>1?" parties jouées / games played":" partie jouée / game played")}).catch(()=>{});
+</script></body></html>
