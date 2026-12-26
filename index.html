@@ -43,13 +43,13 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 </div>
 <section class="aide" id="tops"><h2>Classement / Leaderboard</h2><p id="total" hidden></p>
 <button id="nom" type="button">Choisir mon pseudo / Pick my nickname</button>
-<p>Pour entrer dans le classement : joue, puis appuie sur « Enregistrer mon score » quand Télé est en panne ou pendant une pause.</p>
-<p lang="en">To get on the leaderboard: play, then press “Enregistrer mon score” when Télé breaks down or while paused.</p>
+<p>Pour entrer dans le classement : choisis ton pseudo, joue, puis appuie sur « Envoyer mon score » quand Télé est en panne ou pendant une pause.</p>
+<p lang="en">To get on the leaderboard: pick a nickname, play, then press “Envoyer mon score” when Télé breaks down or while paused.</p>
 <div class="duo"><div><h3>Télé contre les robots</h3><ol class="classement" id="t1"></ol></div><div><h3>Télé contre les robots 2</h3><ol class="classement" id="t2"></ol></div></div></section>
 <section class="aide"><p>Téléphone et tablette : utilise les boutons à l’écran. Clavier : flèches pour bouger et sauter, F pour tirer, E pour contrôler un robot, 1 à 4 pour les armes.</p>
 <p lang="en">Phone and tablet: use the on-screen buttons. Keyboard: arrows to move and jump, F to shoot, E to ride a robot, 1 to 4 for weapons. The games are in French.</p></section>
 <p class="pied"><a href="/vie-privee/">Vie privée / Privacy</a></p>
-</main><script src="/score.js?v=2"></script><script>
+</main><script src="/score.js?v=3"></script><script>
 for(const g of[1,2]){Scores.liste(document.getElementById("t"+g),g);Scores.menage(g)}
 const nom=document.getElementById("nom"),dire=()=>{const q=Scores.monPseudo();if(q)nom.textContent="Joueur / Player : "+q};dire();nom.onclick=()=>Scores.pseudo(dire);
 Scores.total().then(n=>{const e=document.getElementById("total");e.hidden=!n;e.textContent=n.toLocaleString("fr-FR")+(n>1?" parties jouées / games played":" partie jouée / game played")}).catch(()=>{});
