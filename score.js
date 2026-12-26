@@ -9,7 +9,11 @@ const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const points=(l,k,d)=>l*1000+Math.min(499,k)+Math.max(0,500-4*Math.floor(d/l));
 const partie=()=>post(':commit',{writes:[{transform:{document:D+'/compteurs/total',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]}).catch(()=>{});
-const total=async()=>{const r=await fetch(B+'/compteurs/total');if(r.status==404)return 0;if(!r.ok)throw new Error(r.status);return +(await r.json()).fields.n.integerValue};
+// joueurs uniques : +1 la première fois qu'un appareil ouvre un jeu (g = 1, 2, 3 ; 0 = page d'accueil). Aucun identifiant envoyé.
+async function visite(g){const k='tele-vu-'+g;if(navigator.webdriver||lire(k,0))return;
+ try{localStorage.setItem(k,'1')}catch{return} // sans mémoire locale, on ne compte pas plutôt que de compter plusieurs fois
+ try{await post(':commit',{writes:[{transform:{document:D+'/compteurs/visites'+g,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}catch{try{localStorage.removeItem(k)}catch{}}}
+const total=async(nom='total')=>{const r=await fetch(B+'/compteurs/'+nom);if(r.status==404)return 0;if(!r.ok)throw new Error(r.status);return +(await r.json()).fields.n.integerValue};
 const requete=(g,q)=>post(':runQuery',{structuredQuery:{from:[{collectionId:'scores'+g}],...q}}).then(a=>a.filter(x=>x.document).map(x=>x.document));
 async function top(g){const a=await requete(g,{orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:50}),vu=new Set;
  return a.map(d=>({p:d.fields.p.stringValue,s:+d.fields.s.integerValue,l:+d.fields.l.integerValue})).filter(x=>!vu.has(x.p)&&vu.add(x.p)).slice(0,20)}
@@ -45,5 +49,5 @@ function ouvrir(g,x){document.getElementById('dscore')?.remove();const d=el('dia
   b.onclick=async()=>{b.disabled=true;b.textContent='Envoi…';moi=K.lu();try{await envoyer(g,{...x,p:moi});ecrire('tele-pseudo',moi);x.fait?.();q.replaceChildren(el('h2','','Bravo '+moi+' !'),el('p','','Ton score de '+x.s.toLocaleString('fr-FR')+' est enregistré.'));liste(ol,g,moi)}catch{b.disabled=false;b.textContent='Réessayer';m.textContent='L’envoi n’a pas marché. Vérifie ta connexion.'}};
   q.append(qui,c,h,b,chg,m);d.append(q)}
  const f=el('button','','Fermer');f.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(el('h2','','Top 20'),ol,f);document.body.append(d);d.showModal();liste(ol,g,moi)}
-window.Scores={pseudo,monPseudo,partie,total,top,liste,menage,ouvrir,points,envoyer,NOMS,ADJ};
+window.Scores={visite,pseudo,monPseudo,partie,total,top,liste,menage,ouvrir,points,envoyer,NOMS,ADJ};
 }

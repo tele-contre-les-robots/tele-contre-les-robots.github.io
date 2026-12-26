@@ -26,6 +26,7 @@ header .sig{display:inline-block;margin-top:12px;background:#ffc629;color:#2b273
 .jeu div{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
 h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 .jeu p{margin:0 0 10px}
+.jeu .vus{color:#c4155a;font-weight:900}
 .go{margin-top:auto;background:#ff3d81;color:#fff;border-radius:18px;padding:14px;text-align:center;font-size:24px}
 .jeu:focus-visible{outline:5px solid #ffc629;outline-offset:3px}
 .aide{background:#fff6e6;border-radius:26px;padding:20px}
@@ -37,11 +38,11 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 <p lang="en">A little TV-headed hero paints an army of robots blue. A free game dreamed up by an 8-year-old.</p>
 <p class="sig">Créé par / Created by <strong>Souleyman.b</strong></p></header>
 <div class="jeux">
-<a class="jeu" href="1/index.html"><img src="jeu1.jpg" alt="Télé face aux robots dans la vallée de pierre" width="1200" height="630"><div><h2>Télé contre les robots</h2><p>60 niveaux, 6 boss dinosaures et des robots à contrôler.</p><p lang="en">60 levels, 6 dinosaur bosses, and robots you can ride.</p><span class="go">Jouer / Play</span></div></a>
-<a class="jeu" href="2/index.html"><img src="jeu2.jpg" alt="Télé face aux monstres de lave" width="1200" height="630"><div><h2>Télé contre les robots 2</h2><p>Le volcan se réveille ! Monstres de lave et Télé maléfique.</p><p lang="en">The volcano wakes up! Lava monsters and an evil TV.</p><span class="go">Jouer / Play</span></div></a>
-<a class="jeu" href="3/index.html"><img src="jeu3.jpg" alt="Télé et ses copains face à Yggdra, le dragon à six têtes" width="1200" height="630"><div><h2>Télé contre les robots 3</h2><p>Une météorite tombe sur la Terre ! 7 boss, 2 évolutions et Yggdra, le dragon à six têtes.</p><p lang="en">A meteorite hits the Earth! 7 bosses, 2 evolutions, and Yggdra, the six-headed dragon.</p><span class="go">Jouer / Play</span></div></a>
+<a class="jeu" href="1/index.html"><img src="jeu1.jpg" alt="Télé face aux robots dans la vallée de pierre" width="1200" height="630"><div><h2>Télé contre les robots</h2><p>60 niveaux, 6 boss dinosaures et des robots à contrôler.</p><p lang="en">60 levels, 6 dinosaur bosses, and robots you can ride.</p><p class="vus" id="v1" hidden></p><span class="go">Jouer / Play</span></div></a>
+<a class="jeu" href="2/index.html"><img src="jeu2.jpg" alt="Télé face aux monstres de lave" width="1200" height="630"><div><h2>Télé contre les robots 2</h2><p>Le volcan se réveille ! Monstres de lave et Télé maléfique.</p><p lang="en">The volcano wakes up! Lava monsters and an evil TV.</p><p class="vus" id="v2" hidden></p><span class="go">Jouer / Play</span></div></a>
+<a class="jeu" href="3/index.html"><img src="jeu3.jpg" alt="Télé et ses copains face à Yggdra, le dragon à six têtes" width="1200" height="630"><div><h2>Télé contre les robots 3</h2><p>Une météorite tombe sur la Terre ! 7 boss, 2 évolutions et Yggdra, le dragon à six têtes.</p><p lang="en">A meteorite hits the Earth! 7 bosses, 2 evolutions, and Yggdra, the six-headed dragon.</p><p class="vus" id="v3" hidden></p><span class="go">Jouer / Play</span></div></a>
 </div>
-<section class="aide" id="tops"><h2>Classement / Leaderboard</h2><p id="total" hidden></p>
+<section class="aide" id="tops"><h2>Classement / Leaderboard</h2><p id="v0" hidden></p><p id="total" hidden></p>
 <button id="nom" type="button">Choisir mon pseudo / Pick my nickname</button>
 <p>Pour entrer dans le classement : choisis ton pseudo, joue, puis appuie sur « Envoyer mon score » quand Télé est en panne ou pendant une pause.</p>
 <p lang="en">To get on the leaderboard: pick a nickname, play, then press “Envoyer mon score” when Télé breaks down or while paused.</p>
@@ -49,8 +50,11 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}
 <section class="aide"><p>Téléphone et tablette : utilise les boutons à l’écran. Clavier : flèches pour bouger et sauter, F pour tirer, E pour contrôler un robot, 1 à 4 pour les armes.</p>
 <p lang="en">Phone and tablet: use the on-screen buttons. Keyboard: arrows to move and jump, F to shoot, E to ride a robot, 1 to 4 for weapons. The games are in French.</p></section>
 <p class="pied"><a href="/vie-privee/">Vie privée / Privacy</a></p>
-</main><script src="/score.js?v=3"></script><script>
+</main><script src="/score.js?v=4"></script><script>
 for(const g of[1,2]){Scores.liste(document.getElementById("t"+g),g);Scores.menage(g)}
 const nom=document.getElementById("nom"),dire=()=>{const q=Scores.monPseudo();if(q)nom.textContent="Joueur / Player : "+q};dire();nom.onclick=()=>Scores.pseudo(dire);
+const vus=(g,un,des)=>Scores.total("visites"+g).then(n=>{const e=document.getElementById("v"+g);e.hidden=!n;e.textContent=n.toLocaleString("fr-FR")+(n>1?des:un)}).catch(()=>{});
+Scores.visite(0).then(()=>vus(0," visiteur sur le site / visitor"," visiteurs sur le site / visitors"));
+for(const g of[1,2,3])vus(g," joueur / player"," joueurs / players");
 Scores.total().then(n=>{const e=document.getElementById("total");e.hidden=!n;e.textContent=n.toLocaleString("fr-FR")+(n>1?" parties jouées / games played":" partie jouée / game played")}).catch(()=>{});
 </script></body></html>

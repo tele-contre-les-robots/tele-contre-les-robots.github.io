@@ -23,10 +23,12 @@ service cloud.firestore {
       allow create: if scoreValide(request.resource.data);
       allow delete: if vieux();
     }
-    match /compteurs/total {
-      allow get: if true;
-      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
-      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+    match /compteurs/{c} {
+      // total = parties lancées ; visites0 = accueil ; visites1 à 3 = joueurs uniques par jeu
+      function connu() { return c in ['total', 'visites0', 'visites1', 'visites2', 'visites3']; }
+      allow get: if connu();
+      allow create: if connu() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if connu() && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
     }
   }
 }
